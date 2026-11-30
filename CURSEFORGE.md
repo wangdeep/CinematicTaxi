@@ -60,5 +60,7 @@ User confirmed preview and actual-flight landing retest passed. Moderation pendi
 
 Version 3.6.0 promoted from user-accepted alpha.28. Submitted as Release for
 WoW Forever 1.60.1 only, with automatic publication after approval.
-File ID: 9936104. Upload record created; processing/approval not yet confirmed.
+File ID: 9936104. Status verified: Under Review; automatic publication after approval.
 https://authors.curseforge.com/#/projects/1501951/files/9936104
+
+GitHub release published: https://github.com/wangdeep/CinematicTaxi/releases/tag/v3.6.0
