@@ -1,0 +1,7 @@
+Transparent game sprite atlas, EXACT FIVE columns and THREE rows, fifteen equal cells. Each cell must have a completely TRANSPARENT background, NO backdrop color, NO fog behind the sheet, NO labels, NO grid lines. Each individual sprite centered with 15% empty transparent padding all four sides. Image aspect5:3. Original sumptuous painterly fantasy miniatures for World of Warcraft Forever Dun Morogh. Scenery protrudes above and below a low ground line. All objects fully contained in their cells. Three rows are THREE DISTINCT VISUAL VARIATIONS of each column subject. Change silhouette, viewpoint slightly, arrangement of trees/rocks/details; preserve landmark identity. Not recolors and not animation frames.
+Column1 hero landmark: Kharanos squat dwarven stone lodge with snowy roof and chimney among firs.
+Column2 filler type1: snowy fir grove.
+Column3 filler type2: snowy granite ridge.
+Column4 filler type3: frozen creek.
+Column5 filler type4: dwarven stone wall and lantern.
+Majestic hero, low varied terrain fillers. No characters, no text. Landmark column roughly same size in all rows and same central position. Chimney if present is at upper-right of roof in each variant. NO painted smoke, fire, clouds or magical particles; separate animated overlays will supply these. Flame-less braziers and warm windows allowed. All fifteen cells isolated cutout alpha sprites with zero background, no halos between cells. Early Azeroth/Forever motifs only, no later expansion destruction.

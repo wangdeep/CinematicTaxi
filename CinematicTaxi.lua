@@ -17,7 +17,7 @@
 CinematicTaxiDB = CinematicTaxiDB or {}
 
 local CT = {}
-CT.version = "3.5.0"
+CT.version = "3.6.0"
 _G.CinematicTaxi_CT = CT  -- expose for GUI
 CT.isOnTaxi = false
 CT.activeCycle = false
@@ -46,6 +46,8 @@ CT.isPaused = false
 CT.pauseTimerId = nil
 ----------------------------------------------------------------------
 local DEFAULTS = {
+    flightStages = true,
+    journeyArt = true,
     enabled = true,
     cycleDuration = 20,
     zoomOut = true,
@@ -59,6 +61,7 @@ local DEFAULTS = {
     vignetteStrength = 0.6,
     hudEnabled = true,
     routeTimes = {},
+    journeyRoutes = {},
     -- Timer display: "both", "number", "bar"
     timerMode = "both",
     -- Bar customization (fully customizable)
@@ -90,6 +93,12 @@ local DEFAULTS = {
 -- UTILITY
 ----------------------------------------------------------------------
 local function InitDB()
+    if type(CinematicTaxiDB) ~= "table" then CinematicTaxiDB = {} end
+    for _, key in ipairs({"bar", "barPresets", "routeTimes", "journeyRoutes"}) do
+        if CinematicTaxiDB[key] ~= nil and type(CinematicTaxiDB[key]) ~= "table" then
+            CinematicTaxiDB[key] = nil
+        end
+    end
     for k, v in pairs(DEFAULTS) do
         if CinematicTaxiDB[k] == nil then
             if type(v) == "table" then
@@ -116,6 +125,17 @@ local function InitDB()
         end
         if not CinematicTaxiDB.bar.scale then
             CinematicTaxiDB.bar.scale = 100
+        end
+    end
+    -- Older profiles may have only some of the newer bar settings.
+    for _, key in ipairs({"bar", "barPresets", "routeTimes", "journeyRoutes"}) do
+        if type(CinematicTaxiDB[key]) ~= "table" then
+            CinematicTaxiDB[key] = {}
+        end
+    end
+    for key, value in pairs(DEFAULTS.bar) do
+        if CinematicTaxiDB.bar[key] == nil then
+            CinematicTaxiDB.bar[key] = value
         end
     end
 end
@@ -480,7 +500,7 @@ function CT.ApplyBarCustom()
     CT.barBg:SetPoint("BOTTOMRIGHT", CT.barContainer, "BOTTOMRIGHT", -hInset, 0)
     CT.barBg:SetColorTexture(b.bgR or 0, b.bgG or 0, b.bgB or 0, b.bgA or 0.6)
 
-    -- Fill — inset 1px from bg edges
+    -- Fill â€” inset 1px from bg edges
     CT.barFill:ClearAllPoints()
     CT.barFill:SetPoint("TOPLEFT", CT.barBg, "TOPLEFT", 1, -1)
     CT.barFill:SetPoint("BOTTOMLEFT", CT.barBg, "BOTTOMLEFT", 1, 1)
@@ -499,7 +519,7 @@ function CT.ApplyBarCustom()
         CT.barSpark:Show()
         CT.barSpark:SetWidth(sparkSz)
         CT.barSpark:SetVertexColor(b.sparkR or 1, b.sparkG or 1, b.sparkB or 1, b.sparkA or 1)
-        -- Anchor spark to fill edge once — it auto-follows as fill width changes
+        -- Anchor spark to fill edge once â€” it auto-follows as fill width changes
         CT.barSpark:ClearAllPoints()
         CT.barSpark:SetPoint("TOP", CT.barFill, "TOPRIGHT", 0, 6)
         CT.barSpark:SetPoint("BOTTOM", CT.barFill, "BOTTOMRIGHT", 0, -6)
@@ -598,7 +618,7 @@ local function UpdateHUD()
             hudLastFillWidth = fillInt
         end
 
-        -- Spark pulse (alpha-only, no repositioning needed — anchored to barFill)
+        -- Spark pulse (alpha-only, no repositioning needed â€” anchored to barFill)
         if CT.barSpark and CT.barSpark:IsShown() then
             local t = GetTime()
             CT.barSpark:SetAlpha(0.6 + 0.4 * math.sin(t * 4))
@@ -685,6 +705,27 @@ local function UpdateHUD()
     elseif CT.hudTimerText then
         CT.hudTimerText:Hide()
     end
+    if _G.CinematicTaxi_Journey then
+        _G.CinematicTaxi_Journey.Update(CT, elapsed, showBar)
+        -- The illustrated panel owns the timer anchor while enabled.
+        if CinematicTaxiDB.journeyArt then hudTimerAnchoredToBar = nil end
+    end
+end
+
+----------------------------------------------------------------------
+-- CANCEL DETECTOR
+-- Display style changes do not alter camera scenes, routes or timer settings.
+function CT.SetArtStyle(style)
+    if style~="classic" and style~="illustrated" then return false end
+    CinematicTaxiDB.journeyArt=(style=="illustrated")
+    hudTimerAnchoredToBar=nil
+    local journey=_G.CinematicTaxi_Journey
+    if style=="classic" and journey then
+        journey.landing=nil
+        if journey.frame then journey.frame:Hide() end
+    end
+    if CT.isOnTaxi then UpdateHUD() end
+    return true
 end
 
 ----------------------------------------------------------------------
@@ -705,10 +746,10 @@ local function CreateCancelDetector()
     f:SetScript("OnMouseDown", function(self, button)
         if button == "RightButton" and CT.isOnTaxi then
             if CinematicTaxiDB.autoResume and not CT.isPaused then
-                Debug("Right-click — pausing (auto-resume in " .. (CinematicTaxiDB.autoResumeDelay or 5) .. "s)")
+                Debug("Right-click â€” pausing (auto-resume in " .. (CinematicTaxiDB.autoResumeDelay or 5) .. "s)")
                 CT.PauseCinematic()
             elseif not CinematicTaxiDB.autoResume then
-                Debug("Right-click — cancelling")
+                Debug("Right-click â€” cancelling")
                 CT.CancelCinematic()
             end
             -- If already paused, right-click does nothing (let them look around)
@@ -718,13 +759,13 @@ local function CreateCancelDetector()
     f:SetScript("OnMouseWheel", function(self, delta)
         if CT.isOnTaxi then
             if CinematicTaxiDB.autoResume and not CT.isPaused then
-                Debug("Scroll — pausing (auto-resume in " .. (CinematicTaxiDB.autoResumeDelay or 5) .. "s)")
+                Debug("Scroll â€” pausing (auto-resume in " .. (CinematicTaxiDB.autoResumeDelay or 5) .. "s)")
                 CT.PauseCinematic()
             elseif CinematicTaxiDB.autoResume and CT.isPaused then
                 -- Reset the resume timer on further interaction
                 CT.ResetResumeTimer()
             elseif not CinematicTaxiDB.autoResume then
-                Debug("Scroll — cancelling")
+                Debug("Scroll â€” cancelling")
                 CT.CancelCinematic()
             end
         end
@@ -877,8 +918,10 @@ end
 -- gentler animate() take over when the fade-in reveals the new angle.
 ----------------------------------------------------------------------
 local repositionFrame = nil
+local cycleGeneration = 0
 
 local function FadeTransition(scene, onReadyCallback, onCompleteCallback)
+    local generation = cycleGeneration
     if not CinematicTaxiDB.fadeEnabled then
         StopAllCameraMovement()
         scene.reposition()
@@ -897,14 +940,16 @@ local function FadeTransition(scene, onReadyCallback, onCompleteCallback)
 
     -- STEP 1: Fade to black
     AnimateAlpha(CT.fadeFrame, 1.0, CinematicTaxiDB.fadeDuration, function()
+        if generation ~= cycleGeneration or not CT.activeCycle then return end
 
-        -- STEP 2: Screen is fully black — reposition camera INSTANTLY
+        -- STEP 2: Screen is fully black â€” reposition camera INSTANTLY
         StopAllCameraMovement()
         scene.reposition()
 
         -- STEP 3: Hold black briefly, then start animation WHILE STILL BLACK
         -- This way the camera is already moving smoothly when the fade-in reveals it
         AfterDelay(CinematicTaxiDB.fadeHoldBlack * 0.5, function()
+            if generation ~= cycleGeneration or not CT.activeCycle then return end
             StopAllCameraMovement()
 
             -- Start the scene animation NOW while screen is still black
@@ -913,12 +958,13 @@ local function FadeTransition(scene, onReadyCallback, onCompleteCallback)
 
             -- Let animation run for a beat before fading in
             AfterDelay(CinematicTaxiDB.fadeHoldBlack * 0.5, function()
+                if generation ~= cycleGeneration or not CT.activeCycle then return end
                 -- Restore HUD
                 if CT.hudFrame and CT.isOnTaxi then
                     AnimateAlpha(CT.hudFrame, 1.0, CinematicTaxiDB.fadeDuration * 0.7)
                 end
 
-                -- STEP 4: Fade in — camera is already moving
+                -- STEP 4: Fade in â€” camera is already moving
                 AnimateAlpha(CT.fadeFrame, 0, CinematicTaxiDB.fadeDuration, function()
                     if onCompleteCallback then onCompleteCallback() end
                 end)
@@ -1275,6 +1321,59 @@ local function NextScene()
     return cameraScenes[idx]
 end
 
+-- Timings are estimates, never a substitute for actual landing detection.
+function CT.GetFlightStage(elapsed, duration, enabled)
+    if not enabled then return "cruise", nil end
+    local known = type(duration) == "number" and duration > 0 and duration < math.huge
+    local departureEnd = known and math.min(8, duration * 0.2) or 8
+    if elapsed < departureEnd then return "departure", departureEnd end
+    if known then
+        local arrivalStart = duration - math.min(12, duration * 0.2)
+        if elapsed >= arrivalStart then return "arrival", nil end
+        return "cruise", arrivalStart
+    end
+    return "cruise", nil
+end
+
+local departureScene = {
+    name = "Departure",
+    reposition = function()
+        CameraZoomIn(50)
+        CameraZoomOut(14)
+    end,
+    animate = function() MoveViewRightStart(0.015) end,
+}
+local arrivalScene = {
+    name = "Arrival",
+    reposition = function()
+        if CT.totalYawApplied ~= 0 then TrackedFlipYaw(-CT.totalYawApplied) end
+        if CinematicTaxiDB.restoreZoom and CT.savedZoomDist then
+            CameraZoomIn(50)
+            CameraZoomOut(CT.savedZoomDist)
+        end
+    end,
+    animate = function() end, -- Hold steady until the client confirms landing.
+}
+
+local function FlightScene()
+    local stage = CT.GetFlightStage(GetTime() - CT.flightStart, CT.knownDuration, CT.stagesEnabled)
+    CT.flightStage = stage
+    if stage == "departure" then return departureScene end
+    if stage == "arrival" then return arrivalScene end
+    return NextScene()
+end
+
+local function NextSceneDelay()
+    local elapsed = GetTime() - CT.flightStart
+    local stage, boundary = CT.GetFlightStage(elapsed, CT.knownDuration, CT.stagesEnabled)
+    if stage ~= CT.flightStage then return 0.01 end
+    if stage == "arrival" then return nil end
+    local delay = CinematicTaxiDB.cycleDuration
+    if boundary then delay = math.min(delay, math.max(0.01, boundary - elapsed)) end
+    return delay
+end
+
+
 local function StartSceneAnimation(scene)
     if not sceneAnimFrame then
         sceneAnimFrame = CreateFrame("Frame")
@@ -1308,7 +1407,8 @@ end
 local function RunCinematicCycle()
     if not CT.isOnTaxi or not CT.activeCycle then return end
 
-    local scene = NextScene()
+    local generation = cycleGeneration
+    local scene = FlightScene()
     Debug("Scene: " .. scene.name)
 
     StopSceneAnimation()
@@ -1316,16 +1416,19 @@ local function RunCinematicCycle()
     FadeTransition(scene,
         -- onReady: animation starts while screen is still black
         function()
-            if CT.isOnTaxi and CT.activeCycle then
+            if CT.isOnTaxi and CT.activeCycle and generation == cycleGeneration then
                 StartSceneAnimation(scene)
             end
         end,
         -- onComplete: schedule next cycle after fade-in finishes
         function()
-            if CT.isOnTaxi and CT.activeCycle then
-                AfterDelay(CinematicTaxiDB.cycleDuration, function()
-                    RunCinematicCycle()
-                end)
+            if CT.isOnTaxi and CT.activeCycle and generation == cycleGeneration then
+                local delay = NextSceneDelay()
+                if delay then
+                    AfterDelay(delay, function()
+                        if generation == cycleGeneration then RunCinematicCycle() end
+                    end)
+                end
             end
         end
     )
@@ -1376,6 +1479,9 @@ end
 ----------------------------------------------------------------------
 local function SetupTaxiHook()
     hooksecurefunc("TakeTaxiNode", function(nodeIndex)
+        CT.routeInterrupted = false
+        CT.destination, CT.origin = nil, nil
+        CT.routeKey, CT.knownDuration = nil, nil
         local numNodes = NumTaxiNodes()
         if nodeIndex and nodeIndex >= 1 and nodeIndex <= numNodes then
             CT.destination = TaxiNodeName(nodeIndex)
@@ -1395,6 +1501,11 @@ local function SetupTaxiHook()
             CT.knownDuration = CinematicTaxiDB.routeTimes[CT.routeKey]
         end
     end)
+    if TaxiRequestEarlyLanding then
+        hooksecurefunc("TaxiRequestEarlyLanding", function()
+            CT.routeInterrupted = true
+        end)
+    end
 end
 
 ----------------------------------------------------------------------
@@ -1404,6 +1515,7 @@ local timerFrame = nil
 
 local function StartFlightTimer()
     CT.flightStart = GetTime()
+    if _G.CinematicTaxi_Journey then _G.CinematicTaxi_Journey.Start(CT) end
 
     if not timerFrame then
         timerFrame = CreateFrame("Frame")
@@ -1418,12 +1530,13 @@ local function StartFlightTimer()
     end)
 end
 
-local function StopFlightTimer()
+local function StopFlightTimer(completed)
     if timerFrame then
         timerFrame:SetScript("OnUpdate", nil)
     end
 
-    if CT.routeKey and CT.flightStart > 0 then
+    -- Cancellation and the ground preview are not completed routes.
+    if completed and not CT.routeInterrupted and CT.routeKey and CT.flightStart > 0 then
         local duration = GetTime() - CT.flightStart
         if duration > 5 then
             CinematicTaxiDB.routeTimes[CT.routeKey] = math.floor(duration)
@@ -1436,8 +1549,20 @@ end
 -- CINEMATIC START / STOP
 ----------------------------------------------------------------------
 local savedZoom = nil
+local savedUIShown = nil
+
+local function RestoreUI()
+    if savedUIShown == true then UIParent:Show() end
+    -- If it was already hidden, this addon does not own its visibility.
+    savedUIShown = nil
+end
 
 local function StartCinematic()
+    cycleGeneration = cycleGeneration + 1
+    local generation = cycleGeneration
+    CT.stagesEnabled = CinematicTaxiDB.flightStages
+    CT.flightStage = nil
+    savedUIShown = UIParent:IsShown()
     -- Reset yaw tracking
     CT.totalYawApplied = 0
 
@@ -1461,7 +1586,7 @@ local function StartCinematic()
         CameraZoomOut(CinematicTaxiDB.zoomLevel)
     end
 
-    -- HIDE GAME UI — our frames are on WorldFrame so they survive
+    -- HIDE GAME UI â€” our frames are on WorldFrame so they survive
     UIParent:Hide()
 
     -- Enable WorldFrame panic key for ESC during cinematic
@@ -1500,32 +1625,42 @@ local function StartCinematic()
 
     -- Begin scene cycle after a short delay
     AfterDelay(2.0, function()
-        if CT.isOnTaxi then
+        if CT.isOnTaxi and not CT.isPaused and generation == cycleGeneration then
             CT.activeCycle = true
-            local scene = NextScene()
+            local scene = FlightScene()
             StopAllCameraMovement()
             scene.reposition()
             AfterDelay(0.3, function()
+                if not CT.activeCycle or generation ~= cycleGeneration then return end
                 StopAllCameraMovement()
                 StartSceneAnimation(scene)
             end)
             Debug("Opening: " .. scene.name)
 
-            AfterDelay(CinematicTaxiDB.cycleDuration, function()
-                RunCinematicCycle()
-            end)
+            local delay = NextSceneDelay()
+            if delay then
+                AfterDelay(delay, function()
+                    if generation == cycleGeneration then RunCinematicCycle() end
+                end)
+            end
         end
     end)
 end
 
-local function StopCinematic()
+local function StopCinematic(completed)
+    if _G.CinematicTaxi_Journey then
+        _G.CinematicTaxi_Journey.Finish(completed and not CT.isPreview, CT.routeInterrupted, CT.destination)
+    end
+    cycleGeneration = cycleGeneration + 1
+    CT.flightStage = nil
+    CT.isPreview = false
     CT.isOnTaxi = false
     CT.activeCycle = false
     CT.isPaused = false
     CT.pauseTimerId = nil
 
     StopSceneAnimation()
-    StopFlightTimer()
+    StopFlightTimer(completed)
 
     -- Cancel all pending animations and timers
     wipe(activeAnimations)
@@ -1537,7 +1672,7 @@ local function StopCinematic()
     end
 
     -- RESTORE GAME UI
-    UIParent:Show()
+    RestoreUI()
 
     -- Disable WorldFrame panic key (stop stealing keyboard input)
     if CT.panicFrame2 then CT.panicFrame2:EnableKeyboard(false) end
@@ -1548,7 +1683,7 @@ local function StopCinematic()
     end
 
     -- Restore camera zoom distance
-    if CT.savedZoomDist then
+    if CinematicTaxiDB.restoreZoom and CT.savedZoomDist then
         CameraZoomIn(50)
         CameraZoomOut(CT.savedZoomDist)
     end
@@ -1578,8 +1713,10 @@ end
 
 local function OnTaxiStart()
     if not CinematicTaxiDB.enabled then return end
+    if InCombatLockdown() then return end
     if CT.isOnTaxi then return end
     CT.isOnTaxi = true
+    CT.isPreview = false
     Debug("Taxi started")
     StartCinematic()
 end
@@ -1587,9 +1724,29 @@ end
 local function OnTaxiEnd()
     if not CT.isOnTaxi then return end
     Debug("Taxi ended")
-    StopCinematic()
+    StopCinematic(true)
     Print("Camera restored.")
 end
+
+-- Control-gained can arrive before UnitOnTaxi changes (or be omitted).
+-- Keep this frame outside UIParent so hiding the UI cannot stop cleanup.
+local landingWatcher = CreateFrame("Frame", "CTLandingWatcher")
+local landingElapsed = 0
+landingWatcher:SetScript("OnUpdate", function(self, dt)
+    if not CT.isOnTaxi then landingElapsed = 0; return end
+    landingElapsed = landingElapsed + dt
+    if landingElapsed < 0.25 then return end
+    landingElapsed = 0
+    if CT.isPreview then
+        -- Independent deadline also covers a paused preview.
+        if GetTime() - CT.flightStart >= 30 then
+            StopCinematic()
+            Print("Test complete.")
+        end
+    elseif not UnitOnTaxi("player") then
+        OnTaxiEnd()
+    end
+end)
 
 function CT.CancelCinematic()
     if not CT.isOnTaxi then return end
@@ -1607,6 +1764,10 @@ function CT.PauseCinematic()
     if not CT.isOnTaxi or CT.isPaused then return end
     CT.isPaused = true
     CT.activeCycle = false
+    cycleGeneration = cycleGeneration + 1
+    wipe(activeAnimations)
+    CT.isFading = false
+    if CT.fadeFrame then CT.fadeFrame:SetAlpha(0); CT.fadeFrame:Hide() end
 
     -- Stop the automated camera movement but do NOT cancel all timers
     -- (that would kill the test flight stop timer and other important timers)
@@ -1624,7 +1785,7 @@ function CT.PauseCinematic()
         AnimateAlpha(CT.hudFrame, 0.4, 0.5)
     end
 
-    Debug("Paused — user has camera control")
+    Debug("Paused â€” user has camera control")
 
     -- Schedule auto-resume
     local delay = CinematicTaxiDB.autoResumeDelay or 5
@@ -1675,6 +1836,7 @@ eventFrame:RegisterEvent("ADDON_LOADED")
 eventFrame:RegisterEvent("PLAYER_CONTROL_LOST")
 eventFrame:RegisterEvent("PLAYER_CONTROL_GAINED")
 eventFrame:RegisterEvent("PLAYER_LOGOUT")
+eventFrame:RegisterEvent("PLAYER_LEAVING_WORLD")
 
 eventFrame:SetScript("OnEvent", function(self, event, ...)
     if event == "ADDON_LOADED" then
@@ -1700,13 +1862,17 @@ eventFrame:SetScript("OnEvent", function(self, event, ...)
         end)
 
     elseif event == "PLAYER_CONTROL_GAINED" then
-        if CT.isOnTaxi then
+        if CT.isOnTaxi and not CT.isPreview and not UnitOnTaxi("player") then
             OnTaxiEnd()
         end
 
+    elseif event == "PLAYER_LEAVING_WORLD" then
+        -- Loading screens/reconnects make a sample unreliable; do not learn it.
+        CT.routeInterrupted = true
+
     elseif event == "PLAYER_LOGOUT" then
         if CT.isOnTaxi then
-            UIParent:Show()
+            RestoreUI()
         end
     end
 end)
@@ -1758,6 +1924,7 @@ SlashCmdList["CINEMATICTAXI"] = function(msg)
 
     elseif msg == "toggle" then
         CinematicTaxiDB.enabled = not CinematicTaxiDB.enabled
+        if not CinematicTaxiDB.enabled then CT.CancelCinematic() end
         Print(CinematicTaxiDB.enabled and "|cff00ff00Enabled|r" or "|cffff0000Disabled|r")
 
     elseif msg == "fade" then
@@ -1807,24 +1974,39 @@ SlashCmdList["CINEMATICTAXI"] = function(msg)
 
     elseif msg == "clearroutes" then
         CinematicTaxiDB.routeTimes = {}
+        CinematicTaxiDB.journeyRoutes = {}
         Print("Routes cleared.")
 
     elseif msg == "debug" then
         CT.debug = not CT.debug
         Print("Debug: " .. (CT.debug and "|cff00ff00ON|r" or "|cffff0000OFF|r"))
 
-    elseif msg == "test" then
+    elseif msg == "test" or msg == "test fillers" or msg:match("^test zone ") then
+        if InCombatLockdown() or UnitOnTaxi("player") then
+            Print("Run the preview on the ground, outside combat.")
+            return
+        end
         if CT.isOnTaxi then
             Print("Already in cinematic mode.")
             return
         end
 
+        local previewZone = msg:match("^test zone (.+)$")
+        if previewZone then
+            local j = _G.CinematicTaxi_Journey
+            local theme = j and j.Theme(previewZone) or 0
+            if theme == 0 then Print("No artwork pack for that zone. Use /ctaxi test zone Stormwind"); return end
+            previewZone = j.registry[theme].name
+        end
+        CT.journeyPreviewZone = previewZone
         Print("Starting 30-second test flight...")
         CT.isOnTaxi = true
+        CT.isPreview = true
+        CT.journeyPreviewFillers = msg == "test fillers"
         CT.destination = "Ironforge"
         CT.origin = "Stormwind"
         CT.routeKey = "Stormwind::Ironforge"
-        CT.knownDuration = CinematicTaxiDB.routeTimes[CT.routeKey]
+        CT.knownDuration = 30 -- Preview all three stages without saving a route.
 
         StartCinematic()
 
@@ -1835,13 +2017,27 @@ SlashCmdList["CINEMATICTAXI"] = function(msg)
             end
         end)
 
+    elseif msg:match("^light%s+") then
+        if _G.CinematicTaxi_Journey then _G.CinematicTaxi_Journey.SetLighting(msg:match("^light%s+(%S+)")) end
+
+    elseif msg:match("^art%s+") then
+        local style=msg:match("^art%s+(%S+)")
+        if CT.SetArtStyle(style) then Print("Flight display: "..style)
+        else Print("Use /ctaxi art classic or /ctaxi art illustrated") end
+
+    elseif msg == "journey" then
+        if _G.CinematicTaxi_Journey then _G.CinematicTaxi_Journey.Report() end
+
     elseif msg == "status" then
         Print("v" .. CT.version)
+        local version, build, _, interface = GetBuildInfo()
+        print("  Client: " .. tostring(version) .. " build " .. tostring(build) .. " interface " .. tostring(interface))
         print("  Enabled: " .. tostring(CinematicTaxiDB.enabled))
         print("  Fade: " .. tostring(CinematicTaxiDB.fadeEnabled) .. " (" .. CinematicTaxiDB.fadeDuration .. "s)")
         print("  Vignette: " .. tostring(CinematicTaxiDB.vignette))
         print("  HUD: " .. tostring(CinematicTaxiDB.hudEnabled))
         print("  Timer mode: " .. (CinematicTaxiDB.timerMode or "both"))
+        print("  Art style: " .. (CinematicTaxiDB.journeyArt and "illustrated" or "classic"))
         print("  Zoom: " .. tostring(CinematicTaxiDB.zoomOut))
         print("  Scene: " .. CinematicTaxiDB.cycleDuration .. "s")
         local b = CinematicTaxiDB.bar or {}

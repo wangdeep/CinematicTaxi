@@ -1,0 +1,8 @@
+GAME SPRITE SHEET with TRUE TRANSPARENT ALPHA background. EXACT FIVE columns THREE rows fifteen separate equally sized cells. No background paper, no white wash, no shadows between sprites, zero alpha in all empty spaces. Spacious transparent gutters inside every cell. Aspect5:3. World of Warcraft Forever Silithus, original luxurious painterly fantasy miniature art readable at150pixels.
+The THREE rows are THREE distinct shape/composition variations of the SAME FIVE subjects, not animation frames or recolors. Preserve their identities, change silhouette/view slightly and arrange details differently.
+Column1 majestic HERO: Gates of Ahn'Qiraj ancient insectoid stone gate amid ochre dunes, no giant sword.
+Column2 filler1: wind carved dunes.
+Column3 filler2: insect hive spire.
+Column4 filler3: dry thorn scrub.
+Column5 filler4: ancient broken qiraji stone.
+Exact grid alignment, consistent groundline near bottom of each cell. Every sprite fully isolated and contained with 15percent transparent padding. NO text/labels/grid/borders. No painted smoke/fire/clouds/magic as these will be ANIMATED overlays. Chimneys if present in upper-right of building in each variation. Warm windows allowed. Hero prominent, filler terrain low. Classic early Azeroth / Forever only, no Cataclysm destruction. Transparent background cutouts essential.

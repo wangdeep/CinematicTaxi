@@ -1,0 +1,11 @@
+## Interface: 16001
+## Title: CinematicTaxi
+## Notes: Cinematic AFK camera with fade transitions, vignette, and flight HUD for taxi rides
+## Author: John
+## Version: 3.6.0
+## SavedVariables: CinematicTaxiDB
+
+CinematicTaxi.lua
+CinematicTaxiPacks.lua
+CinematicTaxiJourney.lua
+CinematicTaxiOptions.lua

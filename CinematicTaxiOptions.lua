@@ -151,6 +151,9 @@ local function AddColorPicker(parent, label, anchor, xOff, yOff, getR, getG, get
     end
 
     btn:SetScript("OnClick", function()
+        cpPollCallback = nil
+        cpPollFrame:Hide()
+        ColorPickerFrame:Hide()
         local r, g, b = getR(), getG(), getB()
         local prevR, prevG, prevB = r, g, b
 
@@ -161,7 +164,22 @@ local function AddColorPicker(parent, label, anchor, xOff, yOff, getR, getG, get
             ApplyBar()
         end
 
-        -- Set up polling for live color updates
+        -- Forever and modern clients use swatchFunc and no longer expose
+        -- SetColorRGB on the outer frame. Detect the API, not the build number.
+        if ColorPickerFrame.SetupColorPickerAndShow then
+            ColorPickerFrame:SetupColorPickerAndShow({
+                r = r, g = g, b = b, hasOpacity = false,
+                swatchFunc = function()
+                    ApplyColor(ColorPickerFrame:GetColorRGB())
+                end,
+                cancelFunc = function()
+                    ApplyColor(prevR, prevG, prevB)
+                end,
+            })
+            return
+        end
+
+        -- Set up polling for live color updates on legacy clients
         cpPollCallback = ApplyColor
         cpPollLastR, cpPollLastG, cpPollLastB = r, g, b
 
@@ -312,9 +330,27 @@ local function BuildOptionsFrame()
 
     local cbEnabled = AddCheckbox(content, "Addon Enabled", sec1, 0, -8,
         function() return CinematicTaxiDB.enabled end,
-        function(v) CinematicTaxiDB.enabled = v end)
+        function(v)
+            CinematicTaxiDB.enabled = v
+            local ct = GetCT()
+            if not v and ct then ct.CancelCinematic() end
+        end)
 
-    local cbFade = AddCheckbox(content, "Fade Transitions Between Scenes", cbEnabled, 0, -2,
+    local cbStages = AddCheckbox(content, "Departure / Cruise / Arrival (Next Flight)", cbEnabled, 0, -2,
+        function() return CinematicTaxiDB.flightStages end,
+        function(v) CinematicTaxiDB.flightStages = v end)
+
+    local cbJourney = AddDropdown(content, "Flight Display Style", cbStages, 0, -6,
+        {{value="classic",label="Classic - Simple Timer"},
+         {value="illustrated",label="Illustrated - Animated Zone Art"}},
+        function() return CinematicTaxiDB.journeyArt and "illustrated" or "classic" end,
+        function(v)
+            local ct=GetCT()
+            if ct and ct.SetArtStyle then ct.SetArtStyle(v)
+            else CinematicTaxiDB.journeyArt=(v=="illustrated") end
+        end)
+
+    local cbFade = AddCheckbox(content, "Fade Transitions Between Scenes", cbJourney, 0, -2,
         function() return CinematicTaxiDB.fadeEnabled end,
         function(v) CinematicTaxiDB.fadeEnabled = v end)
 

@@ -1,0 +1,8 @@
+GAME SPRITE SHEET with TRUE TRANSPARENT ALPHA background. EXACT FIVE columns THREE rows fifteen separate equally sized cells. No background paper, no white wash, no shadows between sprites, zero alpha in all empty spaces. Spacious transparent gutters inside every cell. Aspect5:3. World of Warcraft Forever Thousand Needles, original luxurious painterly fantasy miniature art readable at150pixels.
+The THREE rows are THREE distinct shape/composition variations of the SAME FIVE subjects, not animation frames or recolors. Preserve their identities, change silhouette/view slightly and arrange details differently.
+Column1 majestic HERO: Freewind Post tauren settlement atop tall sandstone pillar with rope bridge, dry pre-flood canyon.
+Column2 filler1: tall mesa.
+Column3 filler2: dry canyon stones.
+Column4 filler3: bleached salt flat.
+Column5 filler4: rope bridge on low rock.
+Exact grid alignment, consistent groundline near bottom of each cell. Every sprite fully isolated and contained with 15percent transparent padding. NO text/labels/grid/borders. No painted smoke/fire/clouds/magic as these will be ANIMATED overlays. Chimneys if present in upper-right of building in each variation. Warm windows allowed. Hero prominent, filler terrain low. Classic early Azeroth / Forever only, no Cataclysm destruction. Transparent background cutouts essential.

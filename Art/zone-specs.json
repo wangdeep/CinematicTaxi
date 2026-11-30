@@ -1,0 +1,698 @@
+[
+  {
+    "name": "Stormwind",
+    "biome": "city",
+    "hero": "Stormwind Gates and Valley of Heroes, white stone battlements and blue conical roofs, statue lined bridge, majestic human capital",
+    "fillers": [
+      "canal bridge",
+      "blue roof houses with chimneys",
+      "leafy canal bank",
+      "blue banner battlements"
+    ],
+    "id": "stormwind"
+  },
+  {
+    "name": "Elwynn Forest",
+    "biome": "forest",
+    "hero": "Goldshire timber and plaster inn with red tiled roof and chimney, great green oaks",
+    "fillers": [
+      "oak grove",
+      "mossy stream rocks",
+      "farm fence and orchard",
+      "forest trail and low granite"
+    ],
+    "id": "elwynnforest"
+  },
+  {
+    "name": "Burning Steppes",
+    "biome": "volcanic",
+    "hero": "Blackrock Mountain dark jagged volcanic crag with dwarven entrance and orange fissures",
+    "fillers": [
+      "black basalt fissures",
+      "ruined Thaurissan pillars",
+      "charred tree stumps",
+      "lava scarred crags"
+    ],
+    "id": "burningsteppes"
+  },
+  {
+    "name": "Searing Gorge",
+    "biome": "industrial",
+    "hero": "Cauldron mining chasm and Dark Iron timber gantries chains and furnace",
+    "fillers": [
+      "ochre canyon terrace",
+      "ore cart and gantry",
+      "small smelter chimney",
+      "cinders and broken rails"
+    ],
+    "id": "searinggorge"
+  },
+  {
+    "name": "Dun Morogh",
+    "biome": "snow",
+    "hero": "Kharanos squat dwarven stone lodge with snowy roof and chimney among firs",
+    "fillers": [
+      "snowy fir grove",
+      "snowy granite ridge",
+      "frozen creek",
+      "dwarven stone wall and lantern"
+    ],
+    "id": "dunmorogh"
+  },
+  {
+    "name": "Ironforge",
+    "biome": "forge",
+    "hero": "Gates of Ironforge, broad angular bronze doorway in snowy granite, great standing dwarf statue beside approach ramp, orange forge glow inside, NO giant face above gate",
+    "fillers": [
+      "snowy approach parapet",
+      "dwarven forge with copper chimney",
+      "granite ledge and brazier",
+      "copper pipes and stone terrace"
+    ],
+    "id": "ironforge"
+  },
+  {
+    "name": "Alterac Mountains",
+    "biome": "snow",
+    "hero": "Ruins of Alterac mountain keep, ruined grey stone towers in snowy heights",
+    "fillers": [
+      "snowy pines",
+      "broken battlements",
+      "grey rock pass",
+      "abandoned snowy cottages"
+    ],
+    "id": "alteracmountains"
+  },
+  {
+    "name": "Arathi Highlands",
+    "biome": "grass",
+    "hero": "Stromgarde red roof fortified ruined human keep on grassy highlands",
+    "fillers": [
+      "green rolling hills",
+      "standing stones",
+      "broken stone walls",
+      "farm and wooden fence"
+    ],
+    "id": "arathihighlands"
+  },
+  {
+    "name": "Badlands",
+    "biome": "desert",
+    "hero": "Uldaman ancient dwarven excavation entrance beneath dry red sandstone cliffs",
+    "fillers": [
+      "red mesa",
+      "pale exposed fossil ribs",
+      "dusty rock pillar",
+      "dwarf excavation cart"
+    ],
+    "id": "badlands"
+  },
+  {
+    "name": "Blasted Lands",
+    "biome": "fel",
+    "hero": "Dark Portal monumental rectangular dark stone gateway with hooded stone figures in red barren waste",
+    "fillers": [
+      "cracked red ground",
+      "black thorn scrub",
+      "scorched rock pillars",
+      "shattered ruined masonry"
+    ],
+    "id": "blastedlands"
+  },
+  {
+    "name": "Deadwind Pass",
+    "biome": "haunted",
+    "hero": "Karazhan tall crooked wizard tower on haunted rocky gorge",
+    "fillers": [
+      "dead twisted trees",
+      "narrow stone bridge",
+      "jagged grey cliffs",
+      "ruined village cottages"
+    ],
+    "id": "deadwindpass"
+  },
+  {
+    "name": "Duskwood",
+    "biome": "haunted",
+    "hero": "Darkshire gothic timber town hall among dark forest, no modern architecture",
+    "fillers": [
+      "dark leafless grove",
+      "old graveyard stones",
+      "cobwebbed fence",
+      "gloomy timber cottage"
+    ],
+    "id": "duskwood"
+  },
+  {
+    "name": "Eastern Plaguelands",
+    "biome": "plague",
+    "hero": "Light's Hope Chapel modest stone chapel in diseased brown countryside",
+    "fillers": [
+      "plague mushroom grove",
+      "diseased trees",
+      "broken grave markers",
+      "ruined farm fences"
+    ],
+    "id": "easternplaguelands"
+  },
+  {
+    "name": "Hillsbrad Foothills",
+    "biome": "grass",
+    "hero": "Southshore intact old human seaside settlement and inn, pre-Cataclysm",
+    "fillers": [
+      "green farm field",
+      "oak trees",
+      "river stone bridge",
+      "timber mill"
+    ],
+    "id": "hillsbradfoothills"
+  },
+  {
+    "name": "Loch Modan",
+    "biome": "lake",
+    "hero": "Stonewrought Dam intact mighty dwarven dam beside a full blue loch",
+    "fillers": [
+      "pine covered hill",
+      "lakeside reeds",
+      "dwarven stone bridge",
+      "rocky fishing shore"
+    ],
+    "id": "lochmodan"
+  },
+  {
+    "name": "Redridge Mountains",
+    "biome": "lake",
+    "hero": "Lakeshire timber and plaster buildings with bridge on Lake Everstill and red hills",
+    "fillers": [
+      "red rock ridge",
+      "lake shore reeds",
+      "timber pier",
+      "grassy rock outcrop"
+    ],
+    "id": "redridgemountains"
+  },
+  {
+    "name": "Riverglades",
+    "biome": "forest",
+    "hero": "Farholde Keep inspired human stone fortress among river meadows, representative interpretation",
+    "fillers": [
+      "river and willow",
+      "grassy farm fence",
+      "logging camp logs",
+      "coastal grassy bluff"
+    ],
+    "id": "riverglades"
+  },
+  {
+    "name": "Silverpine Forest",
+    "biome": "haunted",
+    "hero": "Shadowfang Keep dark gothic castle on coastal wooded bluff",
+    "fillers": [
+      "silver pine grove",
+      "abandoned cottage",
+      "rocky shore",
+      "ruined stone wall"
+    ],
+    "id": "silverpineforest"
+  },
+  {
+    "name": "Stranglethorn Vale",
+    "biome": "jungle",
+    "hero": "Booty Bay wooden goblin port on tropical bay with tall ship mast",
+    "fillers": [
+      "jungle palms",
+      "jungle vine ruins",
+      "sandy shore",
+      "tropical waterfall rocks"
+    ],
+    "id": "stranglethornvale"
+  },
+  {
+    "name": "Swamp of Sorrows",
+    "biome": "swamp",
+    "hero": "Sunken Temple mossy troll stone pyramid emerging from swamp waters",
+    "fillers": [
+      "mangrove roots",
+      "swamp reeds",
+      "mossy troll stonework",
+      "murky pools"
+    ],
+    "id": "swampofsorrows"
+  },
+  {
+    "name": "The Hinterlands",
+    "biome": "forest",
+    "hero": "Aerie Peak monumental dwarven gryphon carved rock settlement",
+    "fillers": [
+      "pine grove",
+      "forest boulders",
+      "mossy troll ruins",
+      "grassy highland ridge"
+    ],
+    "id": "thehinterlands"
+  },
+  {
+    "name": "Tirisfal Glades",
+    "biome": "haunted",
+    "hero": "Brill old gothic village under diseased trees, pre-Cataclysm",
+    "fillers": [
+      "dead woods",
+      "tilted graves",
+      "ruined farm",
+      "sickly green pond"
+    ],
+    "id": "tirisfalglades"
+  },
+  {
+    "name": "Undercity",
+    "biome": "plague",
+    "hero": "Ruins of Lordaeron majestic broken human palace exterior leading below to Undercity, no later battle destruction",
+    "fillers": [
+      "broken palace arcade",
+      "green canal stonework",
+      "gothic crypt",
+      "ruined courtyard"
+    ],
+    "id": "undercity"
+  },
+  {
+    "name": "Western Plaguelands",
+    "biome": "plague",
+    "hero": "Andorhal ruined human towers and town walls in diseased farmland",
+    "fillers": [
+      "blighted crops",
+      "dead orchard",
+      "ruined farm chimney",
+      "broken stone bridge"
+    ],
+    "id": "westernplaguelands"
+  },
+  {
+    "name": "Westfall",
+    "biome": "grass",
+    "hero": "Sentinel Hill old stone watchtower on golden dry farmland",
+    "fillers": [
+      "golden wheat field",
+      "old windmill",
+      "dry orchard and fence",
+      "rocky sandy coast"
+    ],
+    "id": "westfall"
+  },
+  {
+    "name": "Wetlands",
+    "biome": "swamp",
+    "hero": "Menethil Harbor old human waterfront keep and wooden docks",
+    "fillers": [
+      "marsh reeds",
+      "mossy bridge",
+      "muddy willow grove",
+      "wrecked wooden boat"
+    ],
+    "id": "wetlands"
+  },
+  {
+    "name": "Ashenvale",
+    "biome": "elf",
+    "hero": "Astranaar night elf wooden bridges and purple roof pavilions beside forest lake",
+    "fillers": [
+      "purple green forest",
+      "mossy fallen log",
+      "moonlit lake rocks",
+      "ancient stone arch"
+    ],
+    "id": "ashenvale"
+  },
+  {
+    "name": "Azshara",
+    "biome": "elf",
+    "hero": "Eldarath ancient highborne ruined white stone temple on autumnal coast, pre-Cataclysm",
+    "fillers": [
+      "golden red tree grove",
+      "broken highborne columns",
+      "rocky shoreline",
+      "autumn grass and boulders"
+    ],
+    "id": "azshara"
+  },
+  {
+    "name": "Darkshore",
+    "biome": "coast",
+    "hero": "Auberdine intact night elf coastal wooden port among dark pines, pre-Cataclysm",
+    "fillers": [
+      "dark coastal pines",
+      "grey wave washed rocks",
+      "broken ancient elf statue",
+      "driftwood shoreline"
+    ],
+    "id": "darkshore"
+  },
+  {
+    "name": "Darnassus",
+    "biome": "elf",
+    "hero": "Temple of the Moon majestic white night elf temple with purple roofs and sacred tree backdrop",
+    "fillers": [
+      "moonwell and stone steps",
+      "giant tree roots",
+      "purple roof pavilion",
+      "lush garden bridge"
+    ],
+    "id": "darnassus"
+  },
+  {
+    "name": "Desolace",
+    "biome": "desert",
+    "hero": "Shadowprey Village troll huts on dry rocky coast, representative zone landmark",
+    "fillers": [
+      "grey barren ridge",
+      "centaur bone totem",
+      "dry scrub and bones",
+      "coastal stones"
+    ],
+    "id": "desolace"
+  },
+  {
+    "name": "Durotar",
+    "biome": "desert",
+    "hero": "Razor Hill orc watchtower with red hide roof among red dry crags",
+    "fillers": [
+      "red canyon rocks",
+      "thorny cactus",
+      "spiked timber fence",
+      "dry savannah scrub"
+    ],
+    "id": "durotar"
+  },
+  {
+    "name": "Dustwallow Marsh",
+    "biome": "swamp",
+    "hero": "Theramore intact white human lighthouse and fortress over marshy coast, no destruction crater",
+    "fillers": [
+      "swamp trees",
+      "marsh reeds",
+      "mossy rocky pools",
+      "coastal wooden pier"
+    ],
+    "id": "dustwallowmarsh"
+  },
+  {
+    "name": "Felwood",
+    "biome": "fel",
+    "hero": "Jadefire corrupted woodland shrine and twisted demonic green scarred trees",
+    "fillers": [
+      "fel dead trunks",
+      "green slime pool",
+      "corrupted roots",
+      "broken druid stonework"
+    ],
+    "id": "felwood"
+  },
+  {
+    "name": "Feralas",
+    "biome": "jungle",
+    "hero": "Dire Maul ancient highborne ruined white stone gateway in lush green forest",
+    "fillers": [
+      "giant forest roots",
+      "mossy white ruins",
+      "fern grove",
+      "waterfall boulders"
+    ],
+    "id": "feralas"
+  },
+  {
+    "name": "Moonglade",
+    "biome": "elf",
+    "hero": "Nighthaven druidic night elf pavilion by Lake Elune'ara",
+    "fillers": [
+      "giant green trees",
+      "blue lake shore",
+      "moonwell",
+      "mossy druid stones"
+    ],
+    "id": "moonglade"
+  },
+  {
+    "name": "Mount Hyjal",
+    "biome": "elf",
+    "hero": "Nordrassil world tree and Summit of Eternity inspired sacred mountain crest, Forever not Cataclysm fire invasion",
+    "fillers": [
+      "highland pine grove",
+      "ancient roots",
+      "mountain stone shrine",
+      "tranquil lake stones"
+    ],
+    "id": "mounthyjal"
+  },
+  {
+    "name": "Mulgore",
+    "biome": "grass",
+    "hero": "Bloodhoof Village tauren hide tents and carved totem on golden green prairie",
+    "fillers": [
+      "prairie grass",
+      "low mesa stones",
+      "carved wooden totem",
+      "willow pond"
+    ],
+    "id": "mulgore"
+  },
+  {
+    "name": "Orgrimmar",
+    "biome": "orc",
+    "hero": "Classic Orgrimmar imposing red-roof orc gates built into red canyon, timber spikes and hide, no Garrosh iron fortress",
+    "fillers": [
+      "red canyon ridge",
+      "orc hide tent",
+      "timber spikes and drum",
+      "red roof workshop chimney"
+    ],
+    "id": "orgrimmar"
+  },
+  {
+    "name": "Shen'dralas",
+    "biome": "elf",
+    "hero": "Evenshade's Overlook inspired highborne ruined lookout above dry wooded valley, interpretive Forever landmark",
+    "fillers": [
+      "forlorn garden",
+      "pale broken columns",
+      "dry valley bones",
+      "sparse woodland ridge"
+    ],
+    "id": "shendralas"
+  },
+  {
+    "name": "Silithus",
+    "biome": "desert",
+    "hero": "Gates of Ahn'Qiraj ancient insectoid stone gate amid ochre dunes, no giant sword",
+    "fillers": [
+      "wind carved dunes",
+      "insect hive spire",
+      "dry thorn scrub",
+      "ancient broken qiraji stone"
+    ],
+    "id": "silithus"
+  },
+  {
+    "name": "Stonetalon Mountains",
+    "biome": "forest",
+    "hero": "Stonetalon Peak night elf mountain shrine among tall pines",
+    "fillers": [
+      "high pine grove",
+      "orange rock ridge",
+      "logging stumps",
+      "narrow mountain stream"
+    ],
+    "id": "stonetalonmountains"
+  },
+  {
+    "name": "Tanaris",
+    "biome": "desert",
+    "hero": "Gadgetzan goblin desert town with patched metal rooftops and water tower",
+    "fillers": [
+      "sand dunes",
+      "cactus rocks",
+      "bleached bones",
+      "battered desert machinery"
+    ],
+    "id": "tanaris"
+  },
+  {
+    "name": "Teldrassil",
+    "biome": "elf",
+    "hero": "Dolanaar night elf village in vast living tree forest, no burned world tree",
+    "fillers": [
+      "giant roots",
+      "purple foliage",
+      "moonwell stones",
+      "glowing forest mushrooms"
+    ],
+    "id": "teldrassil"
+  },
+  {
+    "name": "The Barrens",
+    "biome": "grass",
+    "hero": "Crossroads orc watchtower and red hide huts on golden savannah, unbroken Barrens",
+    "fillers": [
+      "acacia grove",
+      "dry grass and rocks",
+      "thorn thicket",
+      "savannah watering hole"
+    ],
+    "id": "thebarrens"
+  },
+  {
+    "name": "Thousand Needles",
+    "biome": "desert",
+    "hero": "Freewind Post tauren settlement atop tall sandstone pillar with rope bridge, dry pre-flood canyon",
+    "fillers": [
+      "tall mesa",
+      "dry canyon stones",
+      "bleached salt flat",
+      "rope bridge on low rock"
+    ],
+    "id": "thousandneedles"
+  },
+  {
+    "name": "Thunder Bluff",
+    "biome": "tauren",
+    "hero": "Majestic tauren city of hide tents and immense carved totems atop high grassy mesas with rope bridges",
+    "fillers": [
+      "grassy mesa edge",
+      "tauren tent and totem",
+      "rope bridge",
+      "wooden windmill lift"
+    ],
+    "id": "thunderbluff"
+  },
+  {
+    "name": "Un'Goro Crater",
+    "biome": "jungle",
+    "hero": "Fire Plume Ridge smoking volcanic peak in dense prehistoric crater jungle, no baked smoke",
+    "fillers": [
+      "giant ferns",
+      "colorful crystal outcrop",
+      "jungle tar pool",
+      "lava cracked boulders"
+    ],
+    "id": "ungorocrater"
+  },
+  {
+    "name": "Winterspring",
+    "biome": "snow",
+    "hero": "Everlook goblin metal roof town among snowy lavender pines",
+    "fillers": [
+      "snowy lavender trees",
+      "frosted boulders",
+      "frozen pond",
+      "goblin hut chimney"
+    ],
+    "id": "winterspring"
+  },
+  {
+    "name": "Zephras Isle",
+    "biome": "wind",
+    "hero": "Valanaar Skydocks inspired graceful elevated sky dock and standing stones on windy green island, interpretive Forever landmark",
+    "fillers": [
+      "windswept grove",
+      "coastal standing stones",
+      "orchard hill",
+      "lake and wind carved rocks"
+    ],
+    "id": "zephrasisle"
+  },
+  {
+    "name": "Alterac Valley",
+    "biome": "snow",
+    "hero": "Dun Baldar dwarven mountain fortress in snowy battlefield",
+    "fillers": [
+      "snowy pine grove",
+      "stone bunker",
+      "frozen mountain pass",
+      "timber palisade"
+    ],
+    "id": "alteracvalley"
+  },
+  {
+    "name": "Arathi Basin",
+    "biome": "grass",
+    "hero": "Arathi Basin lumber mill overlooking green river valley",
+    "fillers": [
+      "farm fence",
+      "smithy chimney",
+      "gold mine stones",
+      "grassy river bank"
+    ],
+    "id": "arathibasin"
+  },
+  {
+    "name": "Darkspear Islands",
+    "biome": "jungle",
+    "hero": "Darkspear ceremonial troll village on tropical island with carved totems",
+    "fillers": [
+      "palm grove",
+      "ruined troll stones",
+      "shipwreck shore",
+      "sandy beach rocks"
+    ],
+    "id": "darkspearislands"
+  },
+  {
+    "name": "Warsong Gulch",
+    "biome": "forest",
+    "hero": "Warsong lumber camp and timber watchtower at boundary of forest and savannah",
+    "fillers": [
+      "forest tree grove",
+      "cut logs",
+      "orc timber fence",
+      "grassy boulders"
+    ],
+    "id": "warsonggulch"
+  },
+  {
+    "name": "Blackrock Mountain",
+    "biome": "volcanic",
+    "hero": "Blackrock Mountain interior great chained suspended stone island over molten lava",
+    "fillers": [
+      "basalt arch",
+      "giant chain and stone",
+      "lava ledge",
+      "dark iron masonry"
+    ],
+    "id": "blackrockmountain"
+  },
+  {
+    "name": "Gilneas",
+    "biome": "haunted",
+    "hero": "Greymane Wall inspired gothic grey stone gateway and slate roof architecture, Forever interpretation no Cataclysm flooding",
+    "fillers": [
+      "gloomy pine grove",
+      "slate roof cottage",
+      "grey stone wall",
+      "misty wet cobbles"
+    ],
+    "id": "gilneas"
+  },
+  {
+    "name": "Ruins of Gilneas",
+    "biome": "haunted",
+    "hero": "Ruined gothic Gilnean slate roof town and broken stone arch, Forever interpretation",
+    "fillers": [
+      "ruined cottage",
+      "broken wall",
+      "overgrown graveyard",
+      "dark woods"
+    ],
+    "id": "ruinsofgilneas"
+  },
+  {
+    "name": "Hyjal Crater",
+    "biome": "fel",
+    "hero": "Corrupted mountain crater with ancient tree roots and green fissures, Forever interpretive landmark",
+    "fillers": [
+      "blackened roots",
+      "green cracked rock",
+      "dead mountain trees",
+      "shattered druid stones"
+    ],
+    "id": "hyjalcrater"
+  }
+]
