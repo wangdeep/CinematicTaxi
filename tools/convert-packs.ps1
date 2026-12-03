@@ -1,7 +1,7 @@
 # Encoding/resizing only. Background cleanup is done with the image tool.
 Add-Type -AssemblyName System.Drawing
 $root = Split-Path $PSScriptRoot -Parent
-$sources = Get-ChildItem -Path (Join-Path $root 'Art\Zones\*-source.png'), (Join-Path $root 'Art\FX\*-source.png')
+$sources = Get-ChildItem -Path (Join-Path $root 'Art\Zones\*-source.png'), (Join-Path $root 'Art\FX\*-source.png'), (Join-Path $root 'Art\Options\*-source.png')
 foreach ($sourcePath in $sources) {
     $target = $sourcePath.FullName.Replace('-source.png', '.tga')
     if ((Test-Path -LiteralPath $target) -and (Get-Item -LiteralPath $target).LastWriteTimeUtc -ge $sourcePath.LastWriteTimeUtc) { continue }

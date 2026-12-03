@@ -16,7 +16,7 @@ function methods:Show() self.shown = true end
 function methods:IsShown() return self.shown end
 function methods:CreateTexture() return CreateFrame() end
 function methods:CreateFontString() return CreateFrame() end
-for _, name in ipairs({"SetParent", "SetRotation", "SetScale", "SetBlendMode", "RegisterEvent", "SetSize", "SetPoint", "SetAllPoints", "SetColorTexture", "SetText", "SetTexture", "SetTexCoord", "SetVertexColor", "SetJustifyH", "ClearAllPoints", "SetAlpha", "SetFrameLevel"}) do
+for _, name in ipairs({"SetPropagateKeyboardInput", "SetParent", "SetRotation", "SetScale", "SetBlendMode", "RegisterEvent", "SetSize", "SetPoint", "SetAllPoints", "SetColorTexture", "SetText", "SetTexture", "SetTexCoord", "SetVertexColor", "SetJustifyH", "ClearAllPoints", "SetAlpha", "SetFrameLevel"}) do
     methods[name] = function() end
 end
 function methods:SetWidth(value) self.width = value end

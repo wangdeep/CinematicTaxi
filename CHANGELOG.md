@@ -1,3 +1,94 @@
+# CinematicTaxi 3.7.0-beta.1 - WoW Forever test build
+
+- Add a tabbed settings window with Alliance and Horde artwork, automatic faction selection, animated toggles, presets, and reduced-motion controls.
+- Add optional chat, selected addon windows, and full-UI modes during flights; include WIM support and a window picker for suitable windows.
+- Preserve cinematic visibility as the default. Addon-window compatibility varies and needs further in-game testing.
+- Fix oversized/empty settings construction and the gap and duplicate border between the options panel and faction art.
+- Confirm successful settings saves in chat when applying changes or choosing Done.
+- Refresh the project descriptions and getting-started documentation.
+
+This is a test build for WoW Forever, not a stable-release replacement. The user confirmed the corrected options layout in game. Lua 5.1 regression and social/settings integration checks pass; broader WIM/travel-game, combat, and UI-scaling testing remains open.
+
+Install the ZIP's CinematicTaxi folder into the Forever client's Interface/AddOns folder, then restart WoW. Open /ctaxi options. Please report the route, addon/client versions, affected window, and any Lua error when reporting problems.
+
+# 3.7.0-alpha.6 - seamless options background (local prerelease)
+
+- Remove the native inner window border while faction artwork is active.
+- Extend one opaque background beneath all four artwork edges to close the gap
+  between the controls panel and decorative frame. Keep existing art geometry.
+- Restore the native backdrop if faction rendering fails.
+
+# 3.7.0-alpha.5 - options artwork proportions (local prerelease)
+
+- Preserve header and footer aspect ratios and give side art its intended width.
+- Refit the complete window when switching faction themes.
+- Enlarge toggle hit targets, crop empty sprite padding, and remove the duplicate
+  native checkmark over the illustrated checkmark.
+- Replace red action/tab button backgrounds with faction-colored gold-edged fills.
+- Keep section rules within the scrolling content width.
+
+# 3.7.0-alpha.4 - bounded faction options artwork (local prerelease)
+
+- Restore Alliance and Horde artwork around the verified native settings layout.
+- Construct decoration only after controls are ready; fit the complete 840x850
+  shell to the viewport without changing the 760x650 controls panel.
+- Animate cached faction toggle sprites and border particles at 10 Hz; honor
+  reduced menu motion and stop updating when the window closes.
+- Disable decoration on Lua rendering errors while preserving usable settings.
+- Keep lazy addon lists and native checkbox input/checkmarks.
+
+The user confirmed alpha.3 recovery works in game. Alpha.4 needs an in-game check.
+
+# 3.7.0-alpha.3 - settings recovery build
+
+- Disable loading the faction-art renderer following a reported client stall/crash
+  and oversized, empty settings window. Preserve the artwork for further diagnosis.
+- Build the window hidden, show it only after construction, and report construction
+  failures in chat. Avoid repeated construction attempts after a failure.
+- Restore the native 760x650 settings layout and scale it to the UI viewport.
+- Populate addon, preset and route lists only when their tab is selected.
+
+The native-layout recovery passes automated checks. The client crash cause remains
+unconfirmed; actual in-game recovery still needs verification.
+
+# 3.7.0-alpha.2 - faction options artwork (local prerelease)
+
+- Add original Alliance lion-shield/gryphon and Horde banner/tusk/skull frames,
+  with large hero headers and separately fitted side/bottom artwork.
+- Default options theme to Automatic using the character faction; provide Alliance
+  and Horde overrides in Appearance. Unknown/neutral characters temporarily use
+  Alliance until faction information becomes available.
+- Add four-frame faction toggle sprites, animated border filigree and drifting
+  three-variant particles. Reduced menu motion freezes the animation.
+- Use the client's Morpheus fantasy font for headings and readable body text.
+  Fit and clamp the entire decorative frame, including the hero above the menu.
+- Tests cover auto/manual selection, reversion, flipbook animation, reduced motion
+  and bounded texture allocation. Art alpha and toggle-frame uniqueness checked.
+
+Local preview only; actual in-game readability and positioning need validation.
+
+# 3.7.0-alpha.1 - themed settings and social flights (local prerelease)
+
+- Replace the options sheet with an ethereal, movable tabbed popup, animated wind
+  trim, numeric slider inputs, dropdown menus, Apply/Revert, presets and tools.
+- Expose camera zoom/restore, vertical variation, resume delay, lighting, vignette
+  strength and spark opacity alongside the existing settings. Route data is not
+  reverted when settings edits are canceled.
+- Keep Cinematic visibility as the default. Add opt-in Selected Windows and Full UI
+  modes. Social modes suppress full-screen fades and preserve usable window input.
+- List installed addons without enabling/loading them. Include WIM and default-chat
+  support, an EllesmereUIChat adapter, a ground-only named-window picker and a public
+  adapter registration API. Unsupported/protected mappings use the Full UI fallback.
+- Add configurable key bindings for settings and Stop Cinematic, an optional subtle
+  flight settings button, and explicit camera resume. Social-mode Escape goes to the
+  UI first; two presses within one second stop the cinematic.
+- Preserve window shown/hidden state; restore owned alpha/input changes and defer
+  restricted cleanup during combat. Discover new roots/children during flights.
+
+Lua 5.1 baseline and social/UI integration mocks pass. Real Forever rendering,
+protected-frame behavior and WIM/travel-game interaction still need flight testing.
+This prerelease has not been published to CurseForge or GitHub.
+
 # CinematicTaxi 3.6.0 - WoW Forever
 
 - Illustrated journeys driven by actual zone detection, with 58 area art packs, four filler types per area and three variants per sprite.

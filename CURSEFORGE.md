@@ -6,8 +6,8 @@ Use this project rather than creating a duplicate.
 
 ## File metadata
 
-- File: `dist/CinematicTaxi-3.5.1-beta.2-Forever.zip`
-- Display name: `CinematicTaxi 3.5.1-beta.2 — Forever`
+- File: `dist/CinematicTaxi-3.7.0-beta.1-Forever.zip`
+- Display name: `CinematicTaxi 3.7.0-beta.1 — Forever`
 - Release type: Beta
 - Game flavor: select the actual **WoW Forever** option in the author dashboard.
 - Game version: select **1.60.1** only after confirming the installed build.
@@ -20,17 +20,9 @@ November 27, 2026. It initially copies seven older version selections from the
 previous file: remove those when preparing the Forever-only submission.
 Interface metadata alone does not assign a CurseForge game flavor.
 
-## Proposed project description
+## Project description
 
-CinematicTaxi turns taxi rides into cinematic flights with rotating camera
-scenes, fade transitions, a vignette, and a customizable destination and timer
-display. Flight times are learned locally after completed routes. Choose bar
-colors, textures, spark effects, and presets in `/ctaxi options`. Press Escape
-to exit the cinematic, or use mouse interaction to pause and automatically resume.
-
-The Forever compatibility build is a beta candidate. See the file changelog for
-its tested status. Older releases remain available for the client versions listed
-on those files; compatibility with future game updates is not guaranteed.
+The replacement project-page copy is in [the CurseForge description](docs/CURSEFORGE_DESCRIPTION.md). It separates published features from the local 3.7 prerelease.
 
 ## Release checks
 

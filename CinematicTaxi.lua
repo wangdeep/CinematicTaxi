@@ -17,7 +17,7 @@
 CinematicTaxiDB = CinematicTaxiDB or {}
 
 local CT = {}
-CT.version = "3.6.0"
+CT.version = "3.7.0-beta.1"
 _G.CinematicTaxi_CT = CT  -- expose for GUI
 CT.isOnTaxi = false
 CT.activeCycle = false
@@ -47,6 +47,14 @@ CT.pauseTimerId = nil
 ----------------------------------------------------------------------
 local DEFAULTS = {
     flightStages = true,
+    socialMode = "cinematic",
+    socialChat = false,
+    journeyLighting = "auto",
+    socialAddons = {},
+    socialWindows = {},
+    reducedMotion = false,
+    optionsTheme = "auto",
+    settingsButton = false,
     journeyArt = true,
     enabled = true,
     cycleDuration = 20,
@@ -94,7 +102,7 @@ local DEFAULTS = {
 ----------------------------------------------------------------------
 local function InitDB()
     if type(CinematicTaxiDB) ~= "table" then CinematicTaxiDB = {} end
-    for _, key in ipairs({"bar", "barPresets", "routeTimes", "journeyRoutes"}) do
+    for _, key in ipairs({"bar", "barPresets", "routeTimes", "journeyRoutes", "socialAddons", "socialWindows"}) do
         if CinematicTaxiDB[key] ~= nil and type(CinematicTaxiDB[key]) ~= "table" then
             CinematicTaxiDB[key] = nil
         end
@@ -128,7 +136,7 @@ local function InitDB()
         end
     end
     -- Older profiles may have only some of the newer bar settings.
-    for _, key in ipairs({"bar", "barPresets", "routeTimes", "journeyRoutes"}) do
+    for _, key in ipairs({"bar", "barPresets", "routeTimes", "journeyRoutes", "socialAddons", "socialWindows"}) do
         if type(CinematicTaxiDB[key]) ~= "table" then
             CinematicTaxiDB[key] = {}
         end
@@ -500,7 +508,7 @@ function CT.ApplyBarCustom()
     CT.barBg:SetPoint("BOTTOMRIGHT", CT.barContainer, "BOTTOMRIGHT", -hInset, 0)
     CT.barBg:SetColorTexture(b.bgR or 0, b.bgG or 0, b.bgB or 0, b.bgA or 0.6)
 
-    -- Fill â€” inset 1px from bg edges
+    -- Fill — inset 1px from bg edges
     CT.barFill:ClearAllPoints()
     CT.barFill:SetPoint("TOPLEFT", CT.barBg, "TOPLEFT", 1, -1)
     CT.barFill:SetPoint("BOTTOMLEFT", CT.barBg, "BOTTOMLEFT", 1, 1)
@@ -519,7 +527,7 @@ function CT.ApplyBarCustom()
         CT.barSpark:Show()
         CT.barSpark:SetWidth(sparkSz)
         CT.barSpark:SetVertexColor(b.sparkR or 1, b.sparkG or 1, b.sparkB or 1, b.sparkA or 1)
-        -- Anchor spark to fill edge once â€” it auto-follows as fill width changes
+        -- Anchor spark to fill edge once — it auto-follows as fill width changes
         CT.barSpark:ClearAllPoints()
         CT.barSpark:SetPoint("TOP", CT.barFill, "TOPRIGHT", 0, 6)
         CT.barSpark:SetPoint("BOTTOM", CT.barFill, "BOTTOMRIGHT", 0, -6)
@@ -618,7 +626,7 @@ local function UpdateHUD()
             hudLastFillWidth = fillInt
         end
 
-        -- Spark pulse (alpha-only, no repositioning needed â€” anchored to barFill)
+        -- Spark pulse (alpha-only, no repositioning needed — anchored to barFill)
         if CT.barSpark and CT.barSpark:IsShown() then
             local t = GetTime()
             CT.barSpark:SetAlpha(0.6 + 0.4 * math.sin(t * 4))
@@ -746,10 +754,10 @@ local function CreateCancelDetector()
     f:SetScript("OnMouseDown", function(self, button)
         if button == "RightButton" and CT.isOnTaxi then
             if CinematicTaxiDB.autoResume and not CT.isPaused then
-                Debug("Right-click â€” pausing (auto-resume in " .. (CinematicTaxiDB.autoResumeDelay or 5) .. "s)")
+                Debug("Right-click — pausing (auto-resume in " .. (CinematicTaxiDB.autoResumeDelay or 5) .. "s)")
                 CT.PauseCinematic()
             elseif not CinematicTaxiDB.autoResume then
-                Debug("Right-click â€” cancelling")
+                Debug("Right-click — cancelling")
                 CT.CancelCinematic()
             end
             -- If already paused, right-click does nothing (let them look around)
@@ -759,13 +767,13 @@ local function CreateCancelDetector()
     f:SetScript("OnMouseWheel", function(self, delta)
         if CT.isOnTaxi then
             if CinematicTaxiDB.autoResume and not CT.isPaused then
-                Debug("Scroll â€” pausing (auto-resume in " .. (CinematicTaxiDB.autoResumeDelay or 5) .. "s)")
+                Debug("Scroll — pausing (auto-resume in " .. (CinematicTaxiDB.autoResumeDelay or 5) .. "s)")
                 CT.PauseCinematic()
             elseif CinematicTaxiDB.autoResume and CT.isPaused then
                 -- Reset the resume timer on further interaction
                 CT.ResetResumeTimer()
             elseif not CinematicTaxiDB.autoResume then
-                Debug("Scroll â€” cancelling")
+                Debug("Scroll — cancelling")
                 CT.CancelCinematic()
             end
         end
@@ -922,7 +930,7 @@ local cycleGeneration = 0
 
 local function FadeTransition(scene, onReadyCallback, onCompleteCallback)
     local generation = cycleGeneration
-    if not CinematicTaxiDB.fadeEnabled then
+    if not CinematicTaxiDB.fadeEnabled or (_G.CinematicTaxi_Social and _G.CinematicTaxi_Social.active) then
         StopAllCameraMovement()
         scene.reposition()
         -- Start animation immediately, then signal complete
@@ -942,7 +950,7 @@ local function FadeTransition(scene, onReadyCallback, onCompleteCallback)
     AnimateAlpha(CT.fadeFrame, 1.0, CinematicTaxiDB.fadeDuration, function()
         if generation ~= cycleGeneration or not CT.activeCycle then return end
 
-        -- STEP 2: Screen is fully black â€” reposition camera INSTANTLY
+        -- STEP 2: Screen is fully black — reposition camera INSTANTLY
         StopAllCameraMovement()
         scene.reposition()
 
@@ -964,7 +972,7 @@ local function FadeTransition(scene, onReadyCallback, onCompleteCallback)
                     AnimateAlpha(CT.hudFrame, 1.0, CinematicTaxiDB.fadeDuration * 0.7)
                 end
 
-                -- STEP 4: Fade in â€” camera is already moving
+                -- STEP 4: Fade in — camera is already moving
                 AnimateAlpha(CT.fadeFrame, 0, CinematicTaxiDB.fadeDuration, function()
                     if onCompleteCallback then onCompleteCallback() end
                 end)
@@ -1442,7 +1450,14 @@ local function SetupPanicKey()
     local pk = CreateFrame("Frame", "CTPanicFrame", UIParent)
     pk:SetPropagateKeyboardInput(true)
     pk:SetScript("OnKeyDown", function(self, key)
+        if CT.panicFrame2 then self:SetPropagateKeyboardInput(true); return end
         if key == "ESCAPE" and CT.isOnTaxi then
+            if _G.CinematicTaxi_GUI and _G.CinematicTaxi_GUI.HandleEscape() then
+                self:SetPropagateKeyboardInput(false); return
+            end
+            if _G.CinematicTaxi_Social and _G.CinematicTaxi_Social.HandleEscape() then
+                self:SetPropagateKeyboardInput(true); return
+            end
             self:SetPropagateKeyboardInput(false)
             CT.CancelCinematic()
             AfterDelay(0.1, function()
@@ -1462,6 +1477,12 @@ local function SetupPanicKey()
     pk2:SetPropagateKeyboardInput(true)
     pk2:SetScript("OnKeyDown", function(self, key)
         if key == "ESCAPE" and CT.isOnTaxi then
+            if _G.CinematicTaxi_GUI and _G.CinematicTaxi_GUI.HandleEscape() then
+                self:SetPropagateKeyboardInput(false); return
+            end
+            if _G.CinematicTaxi_Social and _G.CinematicTaxi_Social.HandleEscape() then
+                self:SetPropagateKeyboardInput(true); return
+            end
             self:SetPropagateKeyboardInput(false)
             CT.CancelCinematic()
             AfterDelay(0.1, function()
@@ -1552,6 +1573,7 @@ local savedZoom = nil
 local savedUIShown = nil
 
 local function RestoreUI()
+    if _G.CinematicTaxi_Social then _G.CinematicTaxi_Social.Stop() end
     if savedUIShown == true then UIParent:Show() end
     -- If it was already hidden, this addon does not own its visibility.
     savedUIShown = nil
@@ -1586,8 +1608,13 @@ local function StartCinematic()
         CameraZoomOut(CinematicTaxiDB.zoomLevel)
     end
 
-    -- HIDE GAME UI â€” our frames are on WorldFrame so they survive
-    UIParent:Hide()
+    -- Social mode owns only the UI properties it changes; default stays cinematic.
+    local social=_G.CinematicTaxi_Social
+    if not social or not social.Start(CT) then UIParent:Hide() end
+    if CT.cancelFrame then
+        local capture=not (social and social.active)
+        CT.cancelFrame:EnableMouse(capture); CT.cancelFrame:EnableMouseWheel(capture)
+    end
 
     -- Enable WorldFrame panic key for ESC during cinematic
     if CT.panicFrame2 then CT.panicFrame2:EnableKeyboard(true) end
@@ -1623,9 +1650,11 @@ local function StartCinematic()
     -- Start flight timer
     StartFlightTimer()
 
+    if _G.CinematicTaxi_GUI then _G.CinematicTaxi_GUI.FlightStarted() end
+
     -- Begin scene cycle after a short delay
     AfterDelay(2.0, function()
-        if CT.isOnTaxi and not CT.isPaused and generation == cycleGeneration then
+        if CT.isOnTaxi and not CT.isPaused and not CT.optionsHold and generation == cycleGeneration then
             CT.activeCycle = true
             local scene = FlightScene()
             StopAllCameraMovement()
@@ -1658,6 +1687,7 @@ local function StopCinematic(completed)
     CT.activeCycle = false
     CT.isPaused = false
     CT.pauseTimerId = nil
+    if _G.CinematicTaxi_GUI then _G.CinematicTaxi_GUI.FlightStopped() end
 
     StopSceneAnimation()
     StopFlightTimer(completed)
@@ -1785,9 +1815,10 @@ function CT.PauseCinematic()
         AnimateAlpha(CT.hudFrame, 0.4, 0.5)
     end
 
-    Debug("Paused â€” user has camera control")
+    Debug("Paused — user has camera control")
 
-    -- Schedule auto-resume
+    -- Schedule auto-resume only when enabled; settings can resume explicitly.
+    if not CinematicTaxiDB.autoResume then return end
     local delay = CinematicTaxiDB.autoResumeDelay or 5
     CT.pauseTimerId = AfterDelay(delay, function()
         CT.ResumeCinematic()
@@ -1796,6 +1827,9 @@ end
 
 function CT.ResumeCinematic()
     if not CT.isOnTaxi or not CT.isPaused then return end
+    if CT.optionsHold or (_G.CinematicTaxi_Social and _G.CinematicTaxi_Social.InputBusy()) then
+        CT.ResetResumeTimer(); return
+    end
     CT.isPaused = false
     CT.pauseTimerId = nil
 
@@ -1803,8 +1837,9 @@ function CT.ResumeCinematic()
 
     -- Re-enable cancel frame mouse capture
     if CT.cancelFrame then
-        CT.cancelFrame:EnableMouse(true)
-        CT.cancelFrame:EnableMouseWheel(true)
+        local capture=not (_G.CinematicTaxi_Social and _G.CinematicTaxi_Social.active)
+        CT.cancelFrame:EnableMouse(capture)
+        CT.cancelFrame:EnableMouseWheel(capture)
     end
 
     -- Restore HUD brightness
@@ -1818,6 +1853,7 @@ function CT.ResumeCinematic()
 end
 
 function CT.ResetResumeTimer()
+    if not CinematicTaxiDB.autoResume then return end
     -- Cancel existing resume timer and set a new one
     if CT.pauseTimerId then
         CancelTimer(CT.pauseTimerId)
@@ -2229,3 +2265,11 @@ SlashCmdList["CINEMATICTAXI"] = function(msg)
         Print("Unknown. /ctaxi help")
     end
 end
+
+-- Settings UI uses the same defaults and media registry as the slash commands.
+CT.SettingsDefaults = DEFAULTS
+function CT.GetBarTextures() ScanSharedMedia(); return BAR_TEXTURES end
+CT.BuiltInPresets = BUILT_IN_PRESETS
+BINDING_HEADER_CINEMATICTAXI = "CinematicTaxi"
+BINDING_NAME_CINEMATICTAXI_OPTIONS = "Open travel settings"
+BINDING_NAME_CINEMATICTAXI_STOP = "Stop cinematic"

@@ -15,10 +15,11 @@ output.parent.mkdir(exist_ok=True)
 specs = json.loads((root / 'Art/zone-specs.json').read_text(encoding='utf-8'))
 art = [f'Art/Zones/{s["id"]}.tga' for s in specs]
 art += [f'Art/FX/{kind}.tga' for kind in ('Smoke', 'Fire', 'Lava', 'Ambient', 'Wind')]
+art += ['Art/Options/' + kind + '.tga' for kind in ('Alliance', 'Horde', 'Toggles')]
 missing = [name for name in art if not (root / name).is_file()]
 assert not missing, f'Cannot package missing art: {missing}'
 with ZipFile(output, "w", ZIP_DEFLATED) as archive:
-    for name in ("CinematicTaxi.lua", "CinematicTaxiPacks.lua", "CinematicTaxiJourney.lua", "CinematicTaxiOptions.lua", "CHANGELOG.md"):
+    for name in ("CinematicTaxi.lua", "CinematicTaxiPacks.lua", "CinematicTaxiJourney.lua", "CinematicTaxiOptions.lua", "CinematicTaxiSocial.lua", "CinematicTaxiThemes.lua", "Bindings.xml", "CHANGELOG.md"):
         archive.write(root / name, f"CinematicTaxi/{name}")
     for name in art:
         archive.write(root / name, f"CinematicTaxi/{name}")
@@ -28,5 +29,5 @@ with ZipFile(output, "w", ZIP_DEFLATED) as archive:
 with ZipFile(output) as archive:
     assert archive.testzip() is None
     assert all(name.startswith("CinematicTaxi/") for name in archive.namelist())
-    assert len(archive.namelist()) == 8 + len(art)
+    assert len(archive.namelist()) == 11 + len(art)
 print(output)

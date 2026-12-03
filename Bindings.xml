@@ -1,0 +1,4 @@
+<Bindings>
+    <Binding name="CINEMATICTAXI_OPTIONS" header="CINEMATICTAXI">CinematicTaxi_GUI.Toggle()</Binding>
+    <Binding name="CINEMATICTAXI_STOP">CinematicTaxi_CT.CancelCinematic()</Binding>
+</Bindings>
